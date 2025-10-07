@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <img src="/img/<%= car.image %>" class="img-fluid rounded" alt="<%= car.make %> <%= car.model %>">
+    </div>
+    <div class="col-md-6">
+      <h1><%= car.make %> <%= car.model %> (<%= car.year %>)</h1>
+      <p class="badge bg-info"><%= car.type %></p>
+      <h3 class="text-primary">$<%= car.price %> / day</h3>
+      
+      <hr>
+      
+      <h4>Description</h4>
+      <p><%= car.description %></p>
+      
+      <h4>Features</h4>
+      <ul class="list-group mb-4">
+        <% car.features.forEach(feature => { %>
+          <li class="list-group-item"><i class="fas fa-check text-success me-2"></i> <%= feature %></li>
+        <% }); %>
+      </ul>
+      
+      <% if (locals.user) { %>
+        <a href="/bookings/create/<%= car._id %>" class="btn btn-primary btn-lg">Book Now</a>
+      <% } else { %>
+        <div class="alert alert-info">
+          <a href="/auth/login">Login</a> or <a href="/auth/register">Register</a> to book this car.
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>

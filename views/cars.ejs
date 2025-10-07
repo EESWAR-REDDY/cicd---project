@@ -1,0 +1,58 @@
+<div class="container">
+  <h1 class="mb-4">Available Cars</h1>
+  
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search cars..." aria-label="Search">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    </div>
+    <div class="col-md-6">
+      <div class="d-flex justify-content-end">
+        <select class="form-select w-auto" id="carTypeFilter">
+          <option value="">All Types</option>
+          <option value="sedan">Sedan</option>
+          <option value="suv">SUV</option>
+          <option value="hatchback">Hatchback</option>
+          <option value="convertible">Convertible</option>
+          <option value="luxury">Luxury</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <% if(cars && cars.length > 0) { %>
+      <% cars.forEach(car => { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img src="/img/<%= car.image %>" class="card-img-top" alt="<%= car.make %> <%= car.model %>">
+            <div class="card-body">
+              <h5 class="card-title"><%= car.make %> <%= car.model %> (<%= car.year %>)</h5>
+              <p class="card-text">
+                <span class="badge bg-info"><%= car.type %></span>
+                <strong class="ms-2">$<%= car.price %>/day</strong>
+              </p>
+              <p class="card-text"><%= car.description.substring(0, 100) %>...</p>
+              <a href="/cars/<%= car._id %>" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    <% } else { %>
+      <div class="col-12">
+        <div class="alert alert-info">
+          No cars available at the moment. Please check back later.
+        </div>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<script>
+  document.getElementById('carTypeFilter').addEventListener('change', function() {
+    // In a real application, this would filter the cars or redirect to a filtered URL
+    console.log('Filter by:', this.value);
+  });
+</script>
