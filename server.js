@@ -87,9 +87,10 @@ async function start() {
     // Global variables middleware
     app.use((req, res, next) => {
       res.locals.user = req.user || null;
-      res.locals.success_msg = req.flash ? req.flash('success_msg') : '';
-      res.locals.error_msg = req.flash ? req.flash('error_msg') : '';
-      res.locals.error = req.flash ? req.flash('error') : '';
+      // connect-flash returns arrays; templates should handle arrays safely
+      res.locals.success_msg = req.flash ? req.flash('success_msg') : [];
+      res.locals.error_msg = req.flash ? req.flash('error_msg') : [];
+      res.locals.error = req.flash ? req.flash('error') : [];
       next();
     });
 
