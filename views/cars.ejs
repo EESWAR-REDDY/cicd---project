@@ -27,12 +27,12 @@
       <% cars.forEach(car => { %>
         <div class="col-md-4 mb-4">
           <div class="card h-100">
-            <img src="/img/<%= car.image %>" class="card-img-top" alt="<%= car.make %> <%= car.model %>">
+            <img src="/images/<%= car.image %>" class="card-img-top car-img" alt="<%= car.make %> <%= car.model %>" onerror="this.onerror=null;this.src='/images/placeholder.svg'">
             <div class="card-body">
               <h5 class="card-title"><%= car.make %> <%= car.model %> (<%= car.year %>)</h5>
               <p class="card-text">
                 <span class="badge bg-info"><%= car.type %></span>
-                <strong class="ms-2">$<%= car.price %>/day</strong>
+                <strong class="ms-2"><%= new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(car.price) %>/day</strong>
               </p>
               <p class="card-text"><%= car.description.substring(0, 100) %>...</p>
               <a href="/cars/<%= car._id %>" class="btn btn-primary">View Details</a>

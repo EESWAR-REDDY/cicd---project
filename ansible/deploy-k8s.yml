@@ -1,0 +1,37 @@
+---
+- name: Build docker image and deploy Kubernetes manifests
+  hosts: local
+  connection: local
+  vars:
+    image: "project-app:latest"
+    namespace: "car-rental"
+    use_kind: false
+    kind_name: "kind"
+  tasks:
+    - name: Build docker image
+      command: docker build -t {{ image }} .
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Load image into kind cluster (optional)
+      when: use_kind
+      command: kind load docker-image {{ image }} --name {{ kind_name }}
+
+    - name: Create namespace
+      command: kubectl apply -f k8s/namespace.yaml
+
+    - name: Apply all k8s manifests
+      command: kubectl apply -f k8s/
+
+    - name: Wait for app deployment rollout
+      command: kubectl rollout status deployment/app-deployment -n {{ namespace }} --timeout=120s
+      register: rollout_result
+      failed_when: rollout_result.rc != 0
+
+    - name: Show services
+      command: kubectl get svc -n {{ namespace }}
+      register: svc_out
+
+    - name: Print services
+      debug:
+        var: svc_out.stdout_lines

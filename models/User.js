@@ -16,8 +16,9 @@ const UserSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['user', 'admin'],
-    default: 'user'
+    enum: ['USER', 'ADMIN'],
+    default: 'USER',
+    set: (v) => (typeof v === 'string' ? v.toUpperCase() : v)
   },
   date: {
     type: Date,

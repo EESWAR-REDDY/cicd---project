@@ -25,8 +25,9 @@ const BookingSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['pending', 'confirmed', 'completed', 'cancelled'],
-    default: 'pending'
+    enum: ['BOOKED', 'CANCELLED'],
+    default: 'BOOKED',
+    set: (v) => (typeof v === 'string' ? v.toUpperCase() : v)
   },
   createdAt: {
     type: Date,

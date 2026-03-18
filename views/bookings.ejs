@@ -24,20 +24,16 @@
               </td>
               <td><%= booking.startDate.toLocaleDateString() %></td>
               <td><%= booking.endDate.toLocaleDateString() %></td>
-              <td>$<%= booking.totalPrice %></td>
+              <td><%= new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(booking.totalPrice) %></td>
               <td>
-                <% if(booking.status === 'pending') { %>
-                  <span class="badge bg-warning">Pending</span>
-                <% } else if(booking.status === 'confirmed') { %>
-                  <span class="badge bg-success">Confirmed</span>
-                <% } else if(booking.status === 'completed') { %>
-                  <span class="badge bg-info">Completed</span>
+                <% if((booking.status || '').toUpperCase() === 'BOOKED') { %>
+                  <span class="badge bg-success">Booked</span>
                 <% } else { %>
                   <span class="badge bg-danger">Cancelled</span>
                 <% } %>
               </td>
               <td>
-                <% if(booking.status === 'pending' || booking.status === 'confirmed') { %>
+                <% if((booking.status || '').toUpperCase() === 'BOOKED') { %>
                   <form action="/bookings/cancel/<%= booking._id %>" method="POST" class="d-inline">
                     <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to cancel this booking?')">
                       Cancel

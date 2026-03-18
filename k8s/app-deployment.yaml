@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-deployment
+  namespace: car-rental
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: car-rental-app
+  template:
+    metadata:
+      labels:
+        app: car-rental-app
+    spec:
+      containers:
+        - name: car-rental-app
+          # Update image to your registry/tag as needed
+          image: project-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: car-rental-config
+                  key: PORT
+            - name: SESSION_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: car-rental-secret
+                  key: SESSION_SECRET
+            - name: MONGODB_URI
+              value: "mongodb://mongo:27017/car_rental"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: car-rental-service
+  namespace: car-rental
+spec:
+  selector:
+    app: car-rental-app
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+      nodePort: 30080
+  type: NodePort

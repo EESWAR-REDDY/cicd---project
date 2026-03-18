@@ -1,0 +1,32 @@
+/* Custom styles for Car Rental app */
+:root{
+  --bg-gradient-start: #f4f7ff;
+  --bg-gradient-end: #eef6f9;
+  --card-bg: #ffffff;
+  --muted: #6c757d;
+  --primary: #0d6efd;
+}
+html,body{height:100%;}
+body{
+  background: linear-gradient(180deg,var(--bg-gradient-start),var(--bg-gradient-end));
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color:#222;
+}
+.navbar-brand i{color: #ff6b6b; margin-right:6px}
+.jumbotron{background: linear-gradient(90deg, rgba(13,110,253,0.08), rgba(255,107,107,0.05));}
+.card{border:0; border-radius:12px; box-shadow:0 6px 18px rgba(33,33,33,0.06);}
+.card .card-body{padding:1.25rem}
+.card-title{font-weight:600}
+.card-img-top{height:200px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px}
+.car-img{height:200px; object-fit:cover; width:100%; display:block}
+.img-fluid.rounded{max-height:360px; object-fit:cover}
+footer.footer{background:linear-gradient(90deg,#0d6efd,#ff6b6b); color:#fff}
+.badge.bg-info{background:#e7f3ff; color:#0d6efd}
+.btn-primary{background:var(--primary); border-color:var(--primary)}
+.lead{color:var(--muted)}
+/* Cards grid spacing */
+.container.mt-4{padding-top:24px;padding-bottom:24px}
+
+@media (max-width:768px){
+  .card-img-top{height:160px}
+}

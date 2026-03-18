@@ -1,0 +1,48 @@
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center mb-3">
+          <img
+            src="/images/<%= car.image %>"
+            alt="<%= car.make %> <%= car.model %>"
+            class="rounded"
+            style="width: 140px; height: 90px; object-fit: cover;"
+            onerror="this.onerror=null;this.src='/images/placeholder.svg'"
+          />
+          <div class="flex-grow-1">
+            <h2 class="h4 mb-1">Book: <%= car.make %> <%= car.model %> (<%= car.year %>)</h2>
+            <div class="text-muted">
+              <span class="badge bg-info text-dark me-2"><%= car.type %></span>
+              <strong><%= new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(car.price) %>/day</strong>
+            </div>
+          </div>
+        </div>
+
+        <form action="/bookings/create/<%= car._id %>" method="POST" class="row g-3">
+          <div class="col-md-6">
+            <label for="startDate" class="form-label">Start date</label>
+            <input type="date" class="form-control" id="startDate" name="startDate" required />
+          </div>
+          <div class="col-md-6">
+            <label for="endDate" class="form-label">End date</label>
+            <input type="date" class="form-control" id="endDate" name="endDate" required />
+          </div>
+
+          <div class="col-12">
+            <div class="alert alert-secondary mb-0">
+              Total price will be calculated after you submit (days × price/day).
+            </div>
+          </div>
+
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+              Confirm Booking
+            </button>
+            <a href="/cars/<%= car._id %>" class="btn btn-outline-secondary">Back</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

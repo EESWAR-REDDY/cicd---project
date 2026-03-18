@@ -1,4 +1,4 @@
-version: '3'
+version: '3.8'
 
 services:
   app:
@@ -7,14 +7,16 @@ services:
       - "3000:3000"
     depends_on:
       - mongo
+    env_file:
+      - .env
     environment:
-      - PORT=3000
-      - MONGODB_URI=mongodb://mongo:27017/car_rental
-      - SESSION_SECRET=your_session_secret_change_this_in_production
-    volumes:
-      - ./:/app
-      - /app/node_modules
+      - NODE_ENV=production
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "const net=require('net');const s=net.createConnection({port:process.env.PORT||3000},()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));setTimeout(()=>process.exit(1),5000);"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   mongo:
     image: mongo:latest
@@ -23,6 +25,11 @@ services:
     volumes:
       - mongo-data:/data/db
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   mongo-data:
